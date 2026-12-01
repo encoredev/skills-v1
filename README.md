@@ -1,6 +1,8 @@
-# Encore Skills
+# Encore v1 Skills
 
-Agent skills for building backend applications with [Encore](https://encore.dev), the backend framework for Go and TypeScript.
+> **These skills are for Encore v1 apps**: an `encore.app` file (no `.json`), `encore.dev/api` imports or `//encore:api` comments. For the Encore Cloud SDK (Encore v2: `encore.app.json`, any web framework, TypeScript, Go, Python or Rust), install [encoredev/skills](https://github.com/encoredev/skills) instead. This repository is maintained for v1 apps and receives fixes only.
+
+Agent skills for building backend applications with [Encore](https://encore.dev) v1, the backend framework for Go and TypeScript.
 
 ## What These Skills Do
 
@@ -23,23 +25,23 @@ The setup skills take an agent from a machine without Encore to a running app: i
 ## Installation
 
 ```bash
-npx skills add encoredev/skills
+npx skills add encoredev/skills-v1
 ```
 
 Works with Cursor, Claude Code, Codex, OpenCode, and 10+ other agents.
 
 ```bash
 # List available skills
-npx skills add encoredev/skills --list
+npx skills add encoredev/skills-v1 --list
 
 # Install specific skills
-npx skills add encoredev/skills --skill encore-getting-started --skill encore-api
+npx skills add encoredev/skills-v1 --skill encore-getting-started --skill encore-api
 
 # Install to specific agents
-npx skills add encoredev/skills -a cursor -a claude-code
+npx skills add encoredev/skills-v1 -a cursor -a claude-code
 
 # Global installation
-npx skills add encoredev/skills -g
+npx skills add encoredev/skills-v1 -g
 ```
 
 ### Claude Code Marketplace
@@ -47,8 +49,8 @@ npx skills add encoredev/skills -g
 If you prefer to use Claude Code directly:
 
 ```bash
-claude plugin marketplace add encoredev/skills
-claude plugin install encore-skills@encore-skills
+claude plugin marketplace add encoredev/skills-v1
+claude plugin install encore-skills-v1@encore-skills-v1
 ```
 
 ### Manual Installation

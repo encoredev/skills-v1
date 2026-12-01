@@ -1,6 +1,6 @@
 ---
 name: encore-getting-started
-description: Set up Encore.ts from scratch. Install the CLI, log in, create an app, check that it runs, and connect Encore's MCP servers, with a pointer to the skill for each step. Ends where building starts. Not for architecture or feature questions.
+description: Encore v1 - Set up Encore.ts from scratch. Install the CLI, log in, create an app, check that it runs, and connect Encore's MCP servers, with a pointer to the skill for each step. Ends where building starts. Not for architecture or feature questions.
 when_to_use: >-
   User has no Encore project yet and wants to get set up with Encore.ts end to end: install the CLI, log in, create a hello-world app, check that it runs, and connect Encore's MCP servers. For a single step, use `encore-install`, `encore-login`, `encore-create-app`, `encore-run`, or `encore-mcp`. SKIP if the user already has an Encore project and is asking about architecture, services, endpoints, or specific features. Those go to `encore-service`, `encore-api`, `encore-pubsub`, etc. Trigger phrases: "set up Encore", "completely new to Encore", "first time", "get started with Encore", "hello world", "just starting out".
 ---
@@ -8,6 +8,8 @@ when_to_use: >-
 # Setting Up Encore.ts
 
 ## Instructions
+
+Check the app's version first. An `encore.app.json` file, `@encore.dev/sdk` or `sdk.encore.dev/v2` imports, or `encore.service.json` files mean an Encore Cloud SDK (v2) app: these skills don't apply, so tell the user and suggest `npx skills add encoredev/skills`.
 
 This guide is for Encore.ts. For Encore Go, use `encore-go-getting-started`. If the user hasn't said which language they want, ask.
 
