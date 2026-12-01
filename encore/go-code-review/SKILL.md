@@ -1,5 +1,5 @@
 ---
-name: encore-go-code-review
+name: encore-v1-go-code-review
 description: Encore v1 - Review existing Encore Go code for best practices and common anti-patterns.
 when_to_use: >-
   User is reviewing a pull request, auditing existing code, or checking for Encore-specific anti-patterns before merging — infrastructure declared inside functions, missing service files, wrong import paths, raw `errors.New(...)` thrown instead of `errs.B`, untyped APIs, panicking in handlers. SKIP for greenfield code being actively written. Trigger phrases: "audit", "review", "before merge", "PR review", "anti-patterns", "code smell", "lint this".

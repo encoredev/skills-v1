@@ -1,5 +1,5 @@
 ---
-name: encore-go-cron
+name: encore-v1-go-cron
 description: >-
   Encore v1 - Schedule periodic / recurring work in Encore Go using `cron.NewJob` from `encore.dev/cron`. Covers `Every: "1h"` interval syntax and `Schedule: "0 9 * * 1"` cron expressions.
 when_to_use: >-
@@ -63,4 +63,4 @@ var _ = cron.NewJob("cleanup-sessions", cron.JobConfig{
 - Use `Every` for "run on a regular interval" (must divide 24h).
 - Use `Schedule` for specific times of day or days of week.
 - Keep endpoint logic idempotent: a cron may fire late or be retried in a redeploy window.
-- For event-driven background work (not time-driven), use the `encore-go-pubsub` skill instead.
+- For event-driven background work (not time-driven), use the `encore-v1-go-pubsub` skill instead.

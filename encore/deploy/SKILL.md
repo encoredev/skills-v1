@@ -1,6 +1,6 @@
 ---
-name: encore-deploy
-description: Encore v1 - Deploy an Encore.ts or Encore.go app to Encore Cloud by pushing to the Encore git remote or a linked GitHub repository, deploy changes again, and fix deploys that fail or never start. Covers which environments a push deploys to and secrets per environment. For linking an app first, see `encore-link-app`.
+name: encore-v1-deploy
+description: Encore v1 - Deploy an Encore.ts or Encore.go app to Encore Cloud by pushing to the Encore git remote or a linked GitHub repository, deploy changes again, and fix deploys that fail or never start. Covers which environments a push deploys to and secrets per environment. For linking an app first, see `encore-v1-link-app`.
 when_to_use: >-
   User wants to deploy an Encore app, ship a change, push to Encore Cloud, deploy to staging or production, deploy again, redeploy, check whether a deploy started, or fix a failed deploy. Also use when `git push encore` fails, there is no `encore` git remote, the app is linked to GitHub, the app was created logged out or with `--platform=false`, the app was created in the Cloud Dashboard and needs to be cloned, or a deploy fails with "secret key(s) not defined" or failing tests. SKIP for self-hosting with `encore build docker`. Trigger phrases: "deploy", "deploy my app", "git push encore", "push to Encore Cloud", "deploy to staging", "deploy to production", "deploy again", "redeploy", "deploy failed", "build failed", "no encore remote", "encore app clone".
 ---
@@ -51,7 +51,7 @@ If no such line appears, nothing was deployed:
 
 **Pushing to GitHub:** git prints nothing from Encore. Check **Deployments** in the Cloud Dashboard.
 
-Either way, the push returns as soon as the deploy starts. Follow progress in the Cloud Dashboard, or through the Encore Cloud MCP server (`https://api.encore.dev/mcp`, set up with `encore-mcp`), which lists environments, deploys, builds, and their logs. Each environment's API is served at `https://<env>-<app-id>.encr.app`, unless it has a custom domain. `encore logs --env=<env>` streams its logs.
+Either way, the push returns as soon as the deploy starts. Follow progress in the Cloud Dashboard, or through the Encore Cloud MCP server (`https://api.encore.dev/mcp`, set up with `encore-v1-mcp`), which lists environments, deploys, builds, and their logs. Each environment's API is served at `https://<env>-<app-id>.encr.app`, unless it has a custom domain. `encore logs --env=<env>` streams its logs.
 
 ### Deploy again
 
@@ -78,11 +78,11 @@ You can also redeploy from the Cloud Dashboard: **Deployments** > **New Deploy**
 
 ### Link an app
 
-If `encore.app` has an empty `"id"`, or there's no `encore` remote and the app doesn't deploy from GitHub, the app isn't linked to Encore Cloud. Link it first (see `encore-link-app`), then come back here. For an app that's on Encore Cloud but not on this machine, clone it with `encore app clone <app-id>`, or `git clone` its GitHub repository if it's linked to GitHub.
+If `encore.app` has an empty `"id"`, or there's no `encore` remote and the app doesn't deploy from GitHub, the app isn't linked to Encore Cloud. Link it first (see `encore-v1-link-app`), then come back here. For an app that's on Encore Cloud but not on this machine, clone it with `encore app clone <app-id>`, or `git clone` its GitHub repository if it's linked to GitHub.
 
 ### When a push to `encore` fails
 
-- **`could not get Encore auth token: not logged in`:** log in (see `encore-login`).
+- **`could not get Encore auth token: not logged in`:** log in (see `encore-v1-login`).
 - **`'encore' does not appear to be a git repository`:** the remote is missing. See [Link an app](#link-an-app).
 - **The push hangs:** `git push encore` uses SSH to `git.encore.dev` on port 22, which some networks block.
 

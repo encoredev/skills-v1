@@ -1,5 +1,5 @@
 ---
-name: encore-go-logging
+name: encore-v1-go-logging
 description: Encore v1 - Add or improve structured logging in Encore.go using `encore.dev/rlog`. Covers log placement, levels, stable messages and fields, errors, logging contexts, sensitive data, and log volume.
 when_to_use: >-
   User is adding, changing, or reviewing application logs in an Encore.go service. Mentions structured logging, `encore.dev/rlog`, `rlog.Info`, `rlog.Error`, log fields, log levels, noisy or duplicate logs, production debugging, or what to log. Trigger phrases: "add Go logging", "improve these logs", "which log level", "structured log fields", "reduce log volume", "log this error".

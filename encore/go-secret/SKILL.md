@@ -1,5 +1,5 @@
 ---
-name: encore-go-secret
+name: encore-v1-go-secret
 description: Encore v1 - Manage API keys, credentials, and other secrets in Encore Go using a package-level `secrets` struct.
 when_to_use: >-
   User wants to load a private credential into a Go service without committing it to the repo — third-party API keys (Stripe, OpenAI, Twilio, SendGrid), database passwords, signing keys, OAuth client secrets, JWT signing keys, webhook signing secrets. Covers the `var secrets struct{...}` declaration, accessing secrets as struct fields, setting values via `encore secret set`, and `.secrets.local.cue` overrides. Trigger phrases: "API key", "third-party token", "credentials", "without committing", "private key", "signing secret", "secret manager", "encore secret set".
@@ -89,4 +89,4 @@ var secrets struct {
 - Field names must exactly match the secret name set via `encore secret set`.
 - Set distinct values per environment via `encore secret set --type <env>`.
 - Never commit secret values; use `.secrets.local.cue` for local overrides and gitignore it.
-- For webhook signature secrets specifically, see also the `encore-go-webhook` skill.
+- For webhook signature secrets specifically, see also the `encore-v1-go-webhook` skill.

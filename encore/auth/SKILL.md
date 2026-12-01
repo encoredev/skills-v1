@@ -1,5 +1,5 @@
 ---
-name: encore-auth
+name: encore-v1-auth
 description: >-
   Encore v1 - Protect Encore.ts endpoints with authentication and authorize callers. Covers `authHandler`, `Gateway`, `getAuthData`, and `auth: true`.
 when_to_use: >-

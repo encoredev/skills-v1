@@ -1,8 +1,8 @@
 ---
-name: encore-link-app
+name: encore-v1-link-app
 description: Encore v1 - Link a local Encore.ts or Encore.go app to Encore Cloud, so it can deploy, set secrets, and use the Encore Cloud MCP server. Covers checking whether an app is linked, registering local code as a new Encore Cloud app with `encore app init`, linking to an existing one with `encore app link`, and adding a missing `encore` git remote.
 when_to_use: >-
-  User wants to link, connect, or register an app with Encore Cloud, the app was created logged out or with `--platform=false`, `encore.app` has an empty `"id"`, there's no `encore` git remote, or a command fails because the app isn't linked. Also use when `encore app link` fails with "the app is already linked", "no app id given", or "that app does not exist, or you don't have access to it", or `encore app init` fails with "an encore.app file already exists". SKIP for logging in (`encore-login`) and for deploying an app that's already linked (`encore-deploy`). Trigger phrases: "link my app", "connect my app to Encore Cloud", "register the app", "encore app link", "encore app init", "app isn't linked", "no encore remote", "'encore' does not appear to be a git repository".
+  User wants to link, connect, or register an app with Encore Cloud, the app was created logged out or with `--platform=false`, `encore.app` has an empty `"id"`, there's no `encore` git remote, or a command fails because the app isn't linked. Also use when `encore app link` fails with "the app is already linked", "no app id given", or "that app does not exist, or you don't have access to it", or `encore app init` fails with "an encore.app file already exists". SKIP for logging in (`encore-v1-login`) and for deploying an app that's already linked (`encore-v1-deploy`). Trigger phrases: "link my app", "connect my app to Encore Cloud", "register the app", "encore app link", "encore app init", "app isn't linked", "no encore remote", "'encore' does not appear to be a git repository".
 ---
 
 # Linking an App to Encore Cloud
@@ -15,7 +15,7 @@ Do the steps in order, from the app's root directory.
 
 ### 1. Log in
 
-`encore auth whoami` must print `logged in as <email>`. If it doesn't, see `encore-login`. An auth key login (`logged in as app <app-id>`) can only link to that key's app (step 3), not register a new app (step 4).
+`encore auth whoami` must print `logged in as <email>`. If it doesn't, see `encore-v1-login`. An auth key login (`logged in as app <app-id>`) can only link to that key's app (step 3), not register a new app (step 4).
 
 ### 2. Check whether the app is linked
 
@@ -79,11 +79,11 @@ grep '"id"' encore.app            # "id": "<app-id>"
 git remote get-url encore         # encore://<app-id>
 ```
 
-The app is linked. Its Cloud Dashboard is `https://app.encore.dev/<app-id>`. Commit the changed `encore.app` with the next commit. Linking doesn't deploy anything: to deploy, commit and push (see `encore-deploy`).
+The app is linked. Its Cloud Dashboard is `https://app.encore.dev/<app-id>`. Commit the changed `encore.app` with the next commit. Linking doesn't deploy anything: to deploy, commit and push (see `encore-v1-deploy`).
 
 ## Guidelines
 
 - Don't run `encore app create` to link existing code. It creates a new app in a new directory.
 - Don't use `encore app link --force` without the user's OK. It points the code at a different app.
-- To get an app that's on Encore Cloud but not on this machine, clone it instead: `encore app clone <app-id>` (see `encore-create-app`).
+- To get an app that's on Encore Cloud but not on this machine, clone it instead: `encore app clone <app-id>` (see `encore-v1-create-app`).
 - Docs: https://encore.dev/docs/platform/deploy/deploying

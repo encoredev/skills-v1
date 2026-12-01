@@ -1,5 +1,5 @@
 ---
-name: encore-migrate
+name: encore-v1-migrate
 description: Encore v1 - Migrate an existing backend application to Encore. Supports any source framework, targets Encore.ts or Encore Go. Drives a structured DISCOVER → PLAN → MIGRATE workflow with `migration-plan.md` tracking.
 when_to_use: >-
   User wants to convert an existing app from Express, Fastify, Hono, Koa, NestJS, Restify, gin, Echo, Chi, Fiber, FastAPI, Flask, Django, Rails, Spring Boot, or vanilla Node.js / Go to Encore. Trigger phrases: "convert from Express", "port to Encore", "migrate this Fastify app", "rewrite my Hono backend", "switch from FastAPI to Encore", "I have an existing X app I'd like to convert".
@@ -159,7 +159,7 @@ If the user identifies missing entities or wants to adjust chunk boundaries, upd
 
 ### 1. Check for Existing Encore Project
 
-Check if an Encore project already exists at the target path (look for `encore.app` file). If yes, confirm with the user that this is the correct project. If no, help create one by invoking the `encore-getting-started` skill (or `encore-go-getting-started` for Go).
+Check if an Encore project already exists at the target path (look for `encore.app` file). If yes, confirm with the user that this is the correct project. If no, help create one by invoking the `encore-v1-getting-started` skill (or `encore-v1-go-getting-started` for Go).
 
 ### 2. Gather Target Information
 
@@ -218,21 +218,21 @@ Invoke the appropriate language-specific skill based on the entity type and targ
 
 | Migrating... | Encore.ts skill | Encore Go skill |
 |---|---|---|
-| Service structure | `encore-service` | `encore-go-service` |
-| API endpoints | `encore-api` | `encore-go-api` |
-| Auth | `encore-auth` | `encore-go-auth` |
-| Database + migrations | `encore-database` | `encore-go-database` |
-| Pub/Sub topics & subscriptions | `encore-pubsub` | `encore-go-pubsub` |
-| Cron jobs / scheduled tasks | `encore-cron` | `encore-go-cron` |
-| Object storage / file uploads | `encore-bucket` | `encore-go-bucket` |
-| Caching (Redis) | `encore-cache` | `encore-go-cache` |
-| Secrets / API keys / credentials | `encore-secret` | `encore-go-secret` |
-| Webhooks (Stripe, GitHub, etc.) | `encore-webhook` | `encore-go-webhook` |
-| Tests | `encore-testing` | `encore-go-testing` |
+| Service structure | `encore-v1-service` | `encore-v1-go-service` |
+| API endpoints | `encore-v1-api` | `encore-v1-go-api` |
+| Auth | `encore-v1-auth` | `encore-v1-go-auth` |
+| Database + migrations | `encore-v1-database` | `encore-v1-go-database` |
+| Pub/Sub topics & subscriptions | `encore-v1-pubsub` | `encore-v1-go-pubsub` |
+| Cron jobs / scheduled tasks | `encore-v1-cron` | `encore-v1-go-cron` |
+| Object storage / file uploads | `encore-v1-bucket` | `encore-v1-go-bucket` |
+| Caching (Redis) | `encore-v1-cache` | `encore-v1-go-cache` |
+| Secrets / API keys / credentials | `encore-v1-secret` | `encore-v1-go-secret` |
+| Webhooks (Stripe, GitHub, etc.) | `encore-v1-webhook` | `encore-v1-go-webhook` |
+| Tests | `encore-v1-testing` | `encore-v1-go-testing` |
 
 #### b. Migrate Tests
 
-If the source entity has associated tests, migrate them using the appropriate testing skill (`encore-testing` or `encore-go-testing`). Adapt test assertions to match Encore API patterns. If the source entity has no tests, note this in the detail file.
+If the source entity has associated tests, migrate them using the appropriate testing skill (`encore-v1-testing` or `encore-v1-go-testing`). Adapt test assertions to match Encore API patterns. If the source entity has no tests, note this in the detail file.
 
 #### c. Validate
 
@@ -241,7 +241,7 @@ Three validation layers are applied to each entity before it can be marked as `m
 ##### Layer 1: Test Migration (Primary)
 
 - When migrating an entity, also migrate its associated tests
-- Use the `encore-testing` skill (or `encore-go-testing` for Go) to implement the tests
+- Use the `encore-v1-testing` skill (or `encore-v1-go-testing` for Go) to implement the tests
 - Run the tests — they must pass before the entity can be marked as `migrated`
 - If the source entity had no tests, note "no source tests" in the plan and rely on the other layers
 
@@ -311,7 +311,7 @@ When all units in `migration-plan.md` are `migrated`, `skipped`, or `manual vali
    - Units skipped (list them with reasons)
 2. **Suggest running the full test suite** one final time to catch any integration issues
 3. **Note any manual validation items** that still need human attention
-4. **If the source system had frontend code**, suggest using the `encore-frontend` skill to reconnect the frontend to the new Encore backend (generate a typed API client, configure CORS, update base URLs)
+4. **If the source system had frontend code**, suggest using the `encore-v1-frontend` skill to reconnect the frontend to the new Encore backend (generate a typed API client, configure CORS, update base URLs)
 5. **Suggest removing `migration-plan.md` and `migration-plan/`** from the project once the user is satisfied with the migration
 
 ## Asking Questions
