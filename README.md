@@ -1,6 +1,6 @@
 # Encore v1 Skills
 
-> **These skills are for Encore v1 apps**: an `encore.app` file (no `.json`), `encore.dev/api` imports or `//encore:api` comments. For the Encore Cloud SDK (Encore v2: `encore.app.json`, any web framework, TypeScript, Go, Python or Rust), install [encoredev/skills](https://github.com/encoredev/skills) instead. This repository is maintained for v1 apps and receives fixes only.
+> **These skills are for Encore v1 apps**: an `encore.app` file (no `.json`), `encore.dev/api` imports or `//encore:api` comments. For the Encore Cloud SDK (`encore.app.json`, any web framework, TypeScript, Go, Python or Rust), install [encoredev/skills](https://github.com/encoredev/skills) instead. This repository is maintained for v1 apps and receives fixes only.
 
 Agent skills for building backend applications with [Encore](https://encore.dev) v1, the backend framework for Go and TypeScript.
 

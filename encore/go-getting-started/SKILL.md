@@ -9,7 +9,7 @@ when_to_use: >-
 
 ## Instructions
 
-Check the app's version first. An `encore.app.json` file, `@encore.dev/sdk` or `sdk.encore.dev/v2` imports, or `encore.service.json` files mean an Encore Cloud SDK (v2) app: these skills don't apply, so tell the user and suggest `npx skills add encoredev/skills`.
+Check the app's version first. An `encore.app.json` file, `@encore.dev/sdk` or `sdk.encore.dev/v2` imports, or `encore.service.json` files mean an Encore Cloud SDK app: these skills don't apply, so tell the user and suggest `npx skills add encoredev/skills`.
 
 This guide is for Encore Go. For Encore.ts, use `encore-v1-getting-started`. If the user hasn't said which language they want, ask.
 
