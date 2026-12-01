@@ -1,6 +1,6 @@
 ---
-name: encore-install
-description: Install the Encore CLI, check whether it's installed, put it on the PATH, update it, and check what local development needs (Docker, plus Node.js for Encore.ts). The same steps work for Encore.ts and Encore.go.
+name: encore-v1-install
+description: Encore v1 - Install the Encore CLI, check whether it's installed, put it on the PATH, update it, and check what local development needs (Docker, plus Node.js for Encore.ts). The same steps work for Encore.ts and Encore.go.
 when_to_use: >-
   The `encore` command isn't installed or isn't found, the user wants to install, set up, update, or upgrade the Encore CLI, or a task needs the CLI before any other Encore step (creating, running, testing, or deploying an app). Also use when `encore run` or `encore test` fails because Docker isn't installed or isn't running. Trigger phrases: "install Encore", "set up Encore", "encore: command not found", "brew install encoredev/tap/encore", "install.sh", "update Encore", "upgrade the Encore CLI", "encore version update", "docker daemon is not running".
 ---
@@ -70,5 +70,5 @@ This uses Homebrew if Encore was installed with it, and the install script other
 
 - When `encore` isn't found right after installing, fix the PATH (step 3). Don't install again.
 - Ask before installing software or editing shell profiles, unless the user asked you to.
-- Next: log in (`encore-login`), create an app (`encore-create-app`), and run it (`encore-run`).
+- Next: log in (`encore-v1-login`), create an app (`encore-v1-create-app`), and run it (`encore-v1-run`).
 - Docs: https://encore.dev/docs/quick-start

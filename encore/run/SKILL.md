@@ -1,8 +1,8 @@
 ---
-name: encore-run
-description: Run an Encore.ts or Encore.go app locally. Covers `encore check` to start the app, call endpoints, and stop it in one command, running `encore run` in the background so it doesn't block the shell, the local development dashboard, and fixing startup errors.
+name: encore-v1-run
+description: Encore v1 - Run an Encore.ts or Encore.go app locally. Covers `encore check` to start the app, call endpoints, and stop it in one command, running `encore run` in the background so it doesn't block the shell, the local development dashboard, and fixing startup errors.
 when_to_use: >-
-  User wants to run, start, or serve the app locally, try an endpoint, check that the app starts or that a change works, or open the local development dashboard. Also use when `encore run` blocks the shell, fails to start, says the port is already in use, says the Docker daemon isn't running, or warns that secrets aren't defined. SKIP for writing or running automated tests (`encore-testing`, `encore-go-testing`) and for deploying (`encore-deploy`). Trigger phrases: "run the app", "start the server", "encore run", "localhost:4000", "does it work", "call the endpoint", "local dashboard", "localhost:9400", "encore check", "port is already in use", "docker daemon is not running".
+  User wants to run, start, or serve the app locally, try an endpoint, check that the app starts or that a change works, or open the local development dashboard. Also use when `encore run` blocks the shell, fails to start, says the port is already in use, says the Docker daemon isn't running, or warns that secrets aren't defined. SKIP for writing or running automated tests (`encore-v1-testing`, `encore-v1-go-testing`) and for deploying (`encore-v1-deploy`). Trigger phrases: "run the app", "start the server", "encore run", "localhost:4000", "does it work", "call the endpoint", "local dashboard", "localhost:9400", "encore check", "port is already in use", "docker daemon is not running".
 ---
 
 # Running an Encore App Locally
@@ -59,17 +59,17 @@ Flags: `--port=<n>` changes the API port (default 4000). `--listen=0.0.0.0:4000`
 
 ## Errors
 
-- **`no encore.app found in directory (or any of the parent directories)`:** `cd` into the app. If there's no app yet, see `encore-create-app`.
+- **`no encore.app found in directory (or any of the parent directories)`:** `cd` into the app. If there's no app yet, see `encore-v1-create-app`.
 - **`The docker daemon is not running. Start it first.`:** start Docker (macOS: `open -a Docker`), wait until `docker info` succeeds, and run again.
-- **`docker not found: is it installed and in your PATH?`:** the app has a SQL database, which needs Docker. See `encore-install`.
+- **`docker not found: is it installed and in your PATH?`:** the app has a SQL database, which needs Docker. See `encore-v1-install`.
 - **`Failed to run on 127.0.0.1:4000 - port is already in use`:** an earlier `encore run` usually holds the port. Stop it, or use the free port from the next line of output: `Note: port <n> is available; specify --port=<n> to use it`.
-- **`secrets not defined: <names>`:** a warning. The app runs with those secrets empty. Set local values with `encore secret set --type local <name>`, or in a gitignored `.secrets.local.cue` file for an app that isn't on Encore Cloud (see `encore-secret` or `encore-go-secret`).
+- **`secrets not defined: <names>`:** a warning. The app runs with those secrets empty. Set local values with `encore secret set --type local <name>`, or in a gitignored `.secrets.local.cue` file for an app that isn't on Encore Cloud (see `encore-v1-secret` or `encore-v1-go-secret`).
 - **Build errors:** fix the file and line shown, then run again. A background `encore run` rebuilds on save.
 
 ## Guidelines
 
 - Prefer `encore check` to confirm a change works. It can't leave a process running.
 - Stop background runs you started.
-- Agents can list services and endpoints, call endpoints, read traces, and query databases through the local Encore MCP server. To set it up, see `encore-mcp`.
-- For automated tests, use `encore-testing` or `encore-go-testing`.
+- Agents can list services and endpoints, call endpoints, read traces, and query databases through the local Encore MCP server. To set it up, see `encore-v1-mcp`.
+- For automated tests, use `encore-v1-testing` or `encore-v1-go-testing`.
 - Docs: https://encore.dev/docs/cli/cli-reference and https://encore.dev/docs/dev-dash

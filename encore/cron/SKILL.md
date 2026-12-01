@@ -1,7 +1,7 @@
 ---
-name: encore-cron
+name: encore-v1-cron
 description: >-
-  Schedule periodic / recurring work in Encore.ts using `CronJob` from `encore.dev/cron`. Covers `every: "1h"` interval syntax and `schedule: "0 9 * * 1"` cron expressions.
+  Encore v1 - Schedule periodic / recurring work in Encore.ts using `CronJob` from `encore.dev/cron`. Covers `every: "1h"` interval syntax and `schedule: "0 9 * * 1"` cron expressions.
 when_to_use: >-
   User wants to run a job on a schedule — anything with the words schedule, scheduled, daily, hourly, weekly, periodic, recurring, every N minutes/hours, "at HH:MM UTC", midnight, batch job, aggregation job, nightly, cleanup job, or background work that runs on a timer rather than in response to a request. Trigger phrases: "every day at 02:00 UTC", "daily aggregation", "run hourly", "scheduled task", "cron", "nightly cleanup", "on a schedule".
 ---
@@ -60,4 +60,4 @@ const _ = new CronJob("aggregate-daily-orders", {
 - Use `every` for "run on a regular interval" (must divide 24h).
 - Use `schedule` for specific times of day or days of week.
 - Keep endpoint logic idempotent: a cron may fire late or be retried in a redeploy window.
-- For event-driven background work (not time-driven), use the `encore-pubsub` skill instead.
+- For event-driven background work (not time-driven), use the `encore-v1-pubsub` skill instead.

@@ -1,6 +1,6 @@
 ---
-name: encore-mcp
-description: Connect an AI coding tool to Encore's MCP servers. The local server (`encore mcp`) gives the agent the app on this machine. The Encore Cloud server (`https://api.encore.dev/mcp`) gives it deployed environments. Covers Claude Code, Cursor, VS Code, and other MCP hosts, with OAuth or an API key for Encore Cloud.
+name: encore-v1-mcp
+description: Encore v1 - Connect an AI coding tool to Encore's MCP servers. The local server (`encore mcp`) gives the agent the app on this machine. The Encore Cloud server (`https://api.encore.dev/mcp`) gives it deployed environments. Covers Claude Code, Cursor, VS Code, and other MCP hosts, with OAuth or an API key for Encore Cloud.
 when_to_use: >-
   User wants to add, install, connect, or set up Encore's MCP server, give the agent access to the app's services, traces, or databases, or connect the agent to Encore Cloud to read deploys, build logs, production traces, metrics, or infrastructure. Also use when an Encore MCP server doesn't show up, doesn't connect, needs authentication, or lists no tools. Trigger phrases: "Encore MCP", "encore mcp", "local MCP", "Cloud MCP", "api.encore.dev/mcp", "encore-local", "encore-cloud", "connect Claude Code to Encore", "connect Cursor to Encore", "MCP server", "production traces from the agent", "Encore API key".
 ---
@@ -13,7 +13,7 @@ when_to_use: >-
 
 | Server | Gives the agent | Needs |
 |--------|-----------------|-------|
-| Local (`encore-local`) | The app on this machine: services and endpoints, calling endpoints, local traces, database schemas and queries, Pub/Sub, buckets, caches, cron jobs, and Encore docs | The Encore CLI (`encore-install`) and an Encore app |
+| Local (`encore-local`) | The app on this machine: services and endpoints, calling endpoints, local traces, database schemas and queries, Pub/Sub, buckets, caches, cron jobs, and Encore docs | The Encore CLI (`encore-v1-install`) and an Encore app |
 | Encore Cloud (`encore-cloud`) | Deployed apps: environments, deploys and build logs, traces, metrics, database schemas and queries, infrastructure, secrets metadata, and the deployed source | An Encore Cloud account, and a person to approve access, or an API key |
 
 Most agents benefit from both: local while building, Encore Cloud for deploys and production. Set up the ones the user asked for. If they didn't say, ask.
@@ -124,7 +124,7 @@ The server is at `https://api.encore.dev/mcp`, over HTTP. It isn't tied to one a
 
 For CI or when nobody can approve access in a browser, use an API key.
 
-1. Ask the user to create one in the Cloud Dashboard: the app's **Settings** > **Access** > **API Keys**. API keys start with `enpk_`. They're different from the auth keys under **Auth Keys**, which log in the CLI (`encore-login`). A key belongs to one app, and the server only lists the tools its scopes allow, so pick scopes for the tools the agent needs.
+1. Ask the user to create one in the Cloud Dashboard: the app's **Settings** > **Access** > **API Keys**. API keys start with `enpk_`. They're different from the auth keys under **Auth Keys**, which log in the CLI (`encore-v1-login`). A key belongs to one app, and the server only lists the tools its scopes allow, so pick scopes for the tools the agent needs.
 2. Have the user put it in an environment variable, such as `ENCORE_API_KEY`, and add the server with an `Authorization` header:
 
    ```bash

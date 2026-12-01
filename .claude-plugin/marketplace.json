@@ -1,17 +1,17 @@
 {
-  "name": "encore-skills",
+  "name": "encore-skills-v1",
   "owner": {
     "name": "Encore"
   },
   "metadata": {
-    "description": "Agent skills for building backend applications with Encore",
+    "description": "Agent skills for building backend applications with Encore v1",
     "pluginRoot": "./plugins"
   },
   "plugins": [
     {
-      "name": "encore-skills",
-      "source": "./plugins/encore-skills",
-      "description": "Skills for Go and TypeScript backend development with Encore",
+      "name": "encore-skills-v1",
+      "source": "./plugins/encore-skills-v1",
+      "description": "Skills for Encore v1 apps in Go and TypeScript (encore.app, encore.dev/api, //encore:api). For the Encore Cloud SDK, use encoredev/skills.",
       "skills": [
         "./skills/api",
         "./skills/architecture",

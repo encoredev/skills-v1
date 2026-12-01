@@ -1,8 +1,8 @@
 ---
-name: encore-go-webhook
-description: Receive inbound webhooks from external services (Stripe, GitHub, Slack, Twilio, etc.) in Encore Go using `//encore:api raw`. The right skill any time the user names a third-party provider that POSTs events to a URL you own.
+name: encore-v1-go-webhook
+description: Encore v1 - Receive inbound webhooks from external services (Stripe, GitHub, Slack, Twilio, etc.) in Encore Go using `//encore:api raw`. The right skill any time the user names a third-party provider that POSTs events to a URL you own.
 when_to_use: >-
-  User mentions a webhook, a /webhooks/* path, raw HTTP, `//encore:api raw`, accepting external callbacks, verifying webhook signatures (Stripe-Signature, X-Hub-Signature-256), reading the raw request body, parsing form-encoded payloads, or any time the user names a third-party provider that posts events — Stripe, GitHub, GitLab, Bitbucket, Shopify, Twilio, SendGrid, Mailgun, Auth0, Clerk, Slack, Discord, PayPal, Square. Use `encore-go-api` instead for typed JSON endpoints in your own service. Trigger phrases: "Stripe webhook", "GitHub webhook", "/webhooks/stripe", "raw HTTP endpoint", "raw endpoint", "verify the signature", "inbound webhook", "external callback".
+  User mentions a webhook, a /webhooks/* path, raw HTTP, `//encore:api raw`, accepting external callbacks, verifying webhook signatures (Stripe-Signature, X-Hub-Signature-256), reading the raw request body, parsing form-encoded payloads, or any time the user names a third-party provider that posts events — Stripe, GitHub, GitLab, Bitbucket, Shopify, Twilio, SendGrid, Mailgun, Auth0, Clerk, Slack, Discord, PayPal, Square. Use `encore-v1-go-api` instead for typed JSON endpoints in your own service. Trigger phrases: "Stripe webhook", "GitHub webhook", "/webhooks/stripe", "raw HTTP endpoint", "raw endpoint", "verify the signature", "inbound webhook", "external callback".
 ---
 
 # Encore Go Webhook Endpoints
@@ -42,7 +42,7 @@ func StripeWebhook(w http.ResponseWriter, req *http.Request) {
 
 ### 2. Verify the signature
 
-Most providers sign webhooks. Read the secret with `secrets` (see the `encore-go-secret` skill) and verify before trusting the payload.
+Most providers sign webhooks. Read the secret with `secrets` (see the `encore-v1-go-secret` skill) and verify before trusting the payload.
 
 ```go
 package webhooks
@@ -86,7 +86,7 @@ For GitHub, verify the HMAC-SHA256 in the `X-Hub-Signature-256` header against t
 
 ## Always respond quickly
 
-Webhook senders retry on non-2xx or slow responses. Acknowledge with a 2xx as soon as the payload is verified, then enqueue the actual work via Pub/Sub (see `encore-go-pubsub`) instead of doing it in the request handler.
+Webhook senders retry on non-2xx or slow responses. Acknowledge with a 2xx as soon as the payload is verified, then enqueue the actual work via Pub/Sub (see `encore-v1-go-pubsub`) instead of doing it in the request handler.
 
 ```go
 package webhooks
@@ -123,4 +123,4 @@ func StripeWebhook(w http.ResponseWriter, req *http.Request) {
 - Always verify the provider's signature before trusting the payload.
 - Always respond 2xx fast — push slow work onto Pub/Sub.
 - Store the signing secret in `secrets struct{...}`; never inline it.
-- For typed JSON endpoints in your own service, use plain `//encore:api` from the `encore-go-api` skill.
+- For typed JSON endpoints in your own service, use plain `//encore:api` from the `encore-v1-go-api` skill.

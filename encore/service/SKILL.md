@@ -1,6 +1,6 @@
 ---
-name: encore-service
-description: Implement Encore.ts services and lay out an application using `encore.service.ts`, service directories, systems, and `~encore/clients`. For service boundaries and architecture decisions, use `encore-architecture`.
+name: encore-v1-service
+description: Encore v1 - Implement Encore.ts services and lay out an application using `encore.service.ts`, service directories, systems, and `~encore/clients`. For service boundaries and architecture decisions, use `encore-v1-architecture`.
 when_to_use: >-
   User wants to add or modify an Encore.ts service or microservice, implement an already-chosen service layout, organize service files and directories, group services into system folders, or call another service. Trigger phrases: "add a service", "create a service", "add a microservice", "encore.service.ts", "lay out these services", "service directory", "systems folder", "~encore/clients".
 ---
@@ -117,4 +117,4 @@ export const getOrderWithUser = api(
 - Each service can have its own database
 - Service names should be lowercase, descriptive
 - Don't create services just for code organization - use folders instead
-- Use `encore-architecture` when the service boundaries have not been decided
+- Use `encore-v1-architecture` when the service boundaries have not been decided
