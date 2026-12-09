@@ -1,6 +1,6 @@
 # Encore Skills - Agent Instructions
 
-This repository contains skills for building backend applications with Encore v1 (Encore.ts and Encore Go). Skills for the Encore Cloud SDK (Encore v2) live in `encoredev/skills`. Every skill's `name` starts with `encore-v1-` and its `description` with `Encore v1 - `, so that the skills can be installed next to the Cloud SDK skills without overwriting them. The plugin is named `encore-skills-v1`.
+This repository contains skills for building backend applications with Encore v1 (Encore.ts and Encore Go). Skills for the Encore Cloud SDK live in `encoredev/skills`. Every skill's `name` starts with `encore-v1-` and its `description` with `Encore v1 - `, so that the skills can be installed next to the Cloud SDK skills without overwriting them. The plugin is named `encore-skills-v1`.
 
 ## What is Encore.ts?
 
